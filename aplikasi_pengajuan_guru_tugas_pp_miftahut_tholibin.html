@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengajuan Guru Tugas - Pondok Pesantren Miftahut Tholibin</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Amiri (untuk kaligrafi Arab) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        arabic: ['"Amiri"', 'serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            800: 'var(--theme-primary, #065f46)',
+                            850: 'var(--theme-primary-dark, #064e3b)',
+                            900: 'var(--theme-primary-dark, #064e3b)',
+                            950: 'var(--theme-primary-deep, #022c22)',
+                        },
+                        gold: {
+                            400: 'var(--theme-accent-light, #fbbf24)',
+                            500: 'var(--theme-accent, #d97706)',
+                            600: 'var(--theme-accent-dark, #b45309)',
+                        },
+                        cream: {
+                            50: '#fdfcf8',
+                            100: '#f8f5ec',
+                            200: '#efe9d8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --theme-primary: #065f46;
+            --theme-primary-dark: #064e3b;
+            --theme-primary-deep: #022c22;
+            --theme-accent: #d97706;
+            --theme-accent-light: #fbbf24;
+            --theme-accent-dark: #b45309;
+            --card-radius: 1rem;
+        }
+
+        /* Pola geometris Islami halus untuk latar belakang header */
+        .islamic-pattern {
+            background-color: var(--theme-primary-dark);
+            background-image: radial-gradient(var(--theme-primary) 1px, transparent 1px), radial-gradient(var(--theme-accent) 0.75px, var(--theme-primary-dark) 0.75px);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+        }
+
+        /* Gaya sudut dinamis dari pengaturan admin */
+        .dynamic-card {
+            border-radius: var(--card-radius) !important;
+        }
+
+        /* Animasi transisi antar langkah */
+        .step-content {
+            animation: fadeIn 0.35s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Pengaturan khusus saat mencetak Bukti Pengajuan (Print-Friendly) */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #print-area, #print-area * {
+                visibility: visible;
+            }
+            #print-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white !important;
+                color: black !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-cream-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-emerald-800 selection:text-white">
+
+    <!-- Top Bar Informasi -->
+    <div class="bg-emerald-950 text-cream-100 text-xs py-2 px-4 border-b border-emerald-800">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2 text-center sm:text-left">
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-4">
+                <span class="flex items-center gap-1.5">
+                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-gold-400"></i>
+                    <span id="ui-periode">Tahun Ajaran 1447 - 1448 H / 2026 - 2027 M</span>
+                </span>
+                <span class="flex items-center gap-1.5 text-emerald-200">
+                    <i data-lucide="phone-call" class="w-3.5 h-3.5 text-gold-400"></i>
+                    <span id="ui-kontak">Sekretariat Urusan Guru Tugas (UGT): 0812-3456-7890</span>
+                </span>
+            </div>
+            <!-- Status Mode Admin & Tombol Login/Logout -->
+            <div class="flex items-center gap-2">
+                <span id="admin-badge" class="hidden items-center gap-1 px-2.5 py-0.5 rounded-full bg-gold-500 text-emerald-950 font-bold text-[11px]">
+                    <i data-lucide="shield-check" class="w-3 h-3"></i> Mode Admin Aktif
+                </span>
+                <button id="btn-admin-auth" onclick="handleAdminAuthButton()" class="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-gold-400 border border-emerald-700/70 font-semibold transition text-[11px]">
+                    <i data-lucide="lock" class="w-3 h-3"></i>
+                    <span id="btn-admin-auth-text">Login Admin</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header & Identitas Pesantren (Kop Resmi) -->
+    <header class="islamic-pattern text-white shadow-lg relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-emerald-950/90 via-emerald-900/85 to-emerald-950/90"></div>
+        <div class="max-w-6xl mx-auto px-4 py-8 md:py-10 relative z-10">
+            <div class="flex flex-col md:flex-row items-center gap-6 text-center md:text-left">
+                <!-- Logo Pesantren (Dinamis: Bisa diganti Admin) -->
+                <div class="w-24 h-24 md:w-28 md:h-28 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 p-1 shadow-xl shrink-0">
+                    <div id="ui-logo-container" class="w-full h-full bg-emerald-950 rounded-xl flex flex-col items-center justify-center p-2 border border-gold-400/40 overflow-hidden">
+                        <!-- Default SVG Logo -->
+                        <svg viewBox="0 0 64 64" class="w-14 h-14 text-gold-400" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M32 6L34 11L39 11L35 14L36.5 19L32 16L27.5 19L29 14L25 11L30 11Z" fill="currentColor" stroke="none"/>
+                            <path d="M14 42C14 28 22 22 32 18C42 22 50 28 50 42H14Z" stroke-width="2.5"/>
+                            <path d="M12 46C18 44 26 45 32 49C38 45 46 44 52 46V56C46 54 38 55 32 59C26 55 18 54 12 56V46Z" fill="currentColor" fill-opacity="0.2" stroke-width="2.5"/>
+                            <line x1="32" y1="49" x2="32" y2="59" stroke-width="2"/>
+                        </svg>
+                        <span class="text-[9px] font-bold tracking-widest text-gold-400 uppercase mt-0.5">PP. MT</span>
+                    </div>
+                </div>
+
+                <!-- Teks Kop Resmi -->
+                <div class="flex-1">
+                    <p id="ui-kalimat-pembuka" class="font-arabic text-xl md:text-2xl text-gold-400 mb-1 tracking-wide">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+                    <p id="ui-sub-lembaga" class="text-xs md:text-sm font-semibold uppercase tracking-widest text-emerald-200">Lembaga Pendidikan & Dakwah Islam</p>
+                    <h1 id="ui-nama-pesantren" class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white mt-0.5">
+                        PONDOK PESANTREN MIFTAHUT THOLIBIN
+                    </h1>
+                    <p id="ui-nama-unit" class="text-sm md:text-base font-medium text-gold-400 mt-1">
+                        Sistem Informasi & Layanan Pengajuan Guru Tugas (UGT)
+                    </p>
+                    <p id="ui-alamat-pesantren" class="text-xs text-emerald-100/80 mt-2 max-w-2xl mx-auto md:mx-0">
+                        Jl. Raya Pesantren No. 01, Desa Ketetang, Kec. Kwanyar, Kab. Bangkalan, Jawa Timur • Email: ugt@miftahuttholibin.ac.id
+                    </p>
+                </div>
+            </div>
+
+            <!-- Navigasi Utama (Tab Switcher) -->
+            <div class="mt-8 pt-4 border-t border-emerald-700/60 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap bg-emerald-950/80 p-1.5 rounded-xl border border-emerald-700/50 w-full lg:w-auto gap-1">
+                    <button id="tab-form-btn" onclick="switchTab('form')" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all bg-gold-500 text-emerald-950 shadow-md">
+                        <i data-lucide="file-plus-2" class="w-4 h-4"></i>
+                        <span>Formulir Pengajuan</span>
+                    </button>
+                    <button id="tab-status-btn" onclick="switchTab('status')" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all text-emerald-100 hover:text-white">
+                        <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+                        <span>Cek Status & Data</span>
+                        <span id="badge-count" class="bg-emerald-800 text-gold-400 text-xs px-2 py-0.5 rounded-full font-bold">3</span>
+                    </button>
+                    <!-- Tab Khusus Admin (Muncul saat Admin Login) -->
+                    <button id="tab-cms-btn" onclick="switchTab('cms')" class="hidden flex-1 sm:flex-initial items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all text-emerald-100 hover:text-white">
+                        <i data-lucide="sliders" class="w-4 h-4 text-gold-400"></i>
+                        <span>Edit Tampilan & CMS</span>
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto justify-end">
+                    <button onclick="toggleGuideModal(true)" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-800/80 hover:bg-emerald-700 text-emerald-50 border border-emerald-600/50 text-xs sm:text-sm font-medium transition-colors">
+                        <i data-lucide="book-open" class="w-4 h-4 text-gold-400"></i>
+                        <span>Syarat & Ketentuan</span>
+                    </button>
+                    <button onclick="toggleInstallModal(true)" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-950/90 hover:bg-emerald-900 text-gold-400 border border-gold-500/40 text-xs sm:text-sm font-semibold transition-colors">
+                        <i data-lucide="server" class="w-4 h-4"></i>
+                        <span>Panduan Instalasi & Database</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-8">
+
+        <!-- ============================================================== -->
+        <!-- VIEW 1: FORMULIR PENGAJUAN GURU TUGAS (MULTI-STEP)             -->
+        <!-- ============================================================== -->
+        <section id="view-form" class="space-y-6">
+            
+            <!-- Banner Informasi Singkat -->
+            <div class="bg-white dynamic-card border-l-4 border-gold-500 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="flex items-start gap-3.5">
+                    <div class="p-2.5 bg-amber-50 text-gold-600 rounded-lg shrink-0 mt-0.5">
+                        <i data-lucide="info" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 id="ui-banner-judul" class="font-bold text-slate-900 text-base">Assalamu'alaikum Warahmatullahi Wabarakatuh</h2>
+                        <p id="ui-banner-deskripsi" class="text-sm text-slate-600 mt-0.5 leading-relaxed">
+                            Silakan lengkapi formulir permohonan Guru Tugas di bawah ini dengan data yang valid dan dapat dipertanggungjawabkan untuk proses verifikasi oleh Pengurus Pondok Pesantren Miftahut Tholibin.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stepper Progress Indicator -->
+            <div class="bg-white dynamic-card p-4 sm:p-6 shadow-sm border border-cream-200">
+                <div class="grid grid-cols-5 gap-2 sm:gap-4 relative">
+                    <button type="button" onclick="goToStep(1)" class="step-indicator flex flex-col items-center text-center group focus:outline-none" data-step="1">
+                        <div class="step-circle w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center font-bold text-sm bg-emerald-800 text-white ring-4 ring-emerald-100 transition-all">1</div>
+                        <span class="text-[11px] sm:text-xs font-semibold mt-2 text-emerald-900">Data Lembaga</span>
+                    </button>
+                    <button type="button" onclick="goToStep(2)" class="step-indicator flex flex-col items-center text-center group focus:outline-none" data-step="2">
+                        <div class="step-circle w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center font-bold text-sm bg-slate-100 text-slate-500 transition-all">2</div>
+                        <span class="text-[11px] sm:text-xs font-medium mt-2 text-slate-500">Pimpinan / PJ</span>
+                    </button>
+                    <button type="button" onclick="goToStep(3)" class="step-indicator flex flex-col items-center text-center group focus:outline-none" data-step="3">
+                        <div class="step-circle w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center font-bold text-sm bg-slate-100 text-slate-500 transition-all">3</div>
+                        <span class="text-[11px] sm:text-xs font-medium mt-2 text-slate-500">Kebutuhan Tugas</span>
+                    </button>
+                    <button type="button" onclick="goToStep(4)" class="step-indicator flex flex-col items-center text-center group focus:outline-none" data-step="4">
+                        <div class="step-circle w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center font-bold text-sm bg-slate-100 text-slate-500 transition-all">4</div>
+                        <span class="text-[11px] sm:text-xs font-medium mt-2 text-slate-500">Fasilitas & Jaminan</span>
+                    </button>
+                    <button type="button" onclick="goToStep(5)" class="step-indicator flex flex-col items-center text-center group focus:outline-none" data-step="5">
+                        <div class="step-circle w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center font-bold text-sm bg-slate-100 text-slate-500 transition-all">5</div>
+                        <span class="text-[11px] sm:text-xs font-medium mt-2 text-slate-500">Berkas & Akad</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Form Utama -->
+            <form id="gt-form" onsubmit="handleFormSubmit(event)" class="bg-white dynamic-card shadow-sm border border-cream-200 overflow-hidden" novalidate>
+                
+                <!-- STEP 1: DATA LEMBAGA / INSTANSI PEMOHON -->
+                <div id="step-1" class="step-content p-6 sm:p-8 space-y-6">
+                    <div class="border-b border-slate-100 pb-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Bagian 1 dari 5</span>
+                        <h3 class="text-xl font-bold text-emerald-950 mt-0.5">Data Lembaga / Instansi Pemohon</h3>
+                        <p class="text-sm text-slate-500">Isi identitas lengkap madrasah, masjid, musholla, atau pesantren penerima Guru Tugas.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Lembaga / Madrasah / Masjid / Pesantren <span class="text-red-500">*</span></label>
+                            <input type="text" id="namaLembaga" required placeholder="Contoh: Madrasah Diniyah Takmiliyah Al-Hidayah" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Status / Jenis Lembaga <span class="text-red-500">*</span></label>
+                            <select id="statusLembaga" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition bg-white">
+                                <option value="">-- Pilih Jenis Lembaga --</option>
+                                <option value="Pondok Pesantren / Yayasan Islam">Pondok Pesantren / Yayasan Islam</option>
+                                <option value="Madrasah Diniyah / TPQ">Madrasah Diniyah / TPQ</option>
+                                <option value="Takmir Masjid / Musholla">Takmir Masjid / Musholla</option>
+                                <option value="Sekolah Islam Formal (MI/MTs/MA)">Sekolah Islam Formal (MI/MTs/MA)</option>
+                                <option value="Lainnya">Lainnya</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Nomor Telepon / WhatsApp Lembaga <span class="text-red-500">*</span></label>
+                            <input type="tel" id="telpLembaga" required placeholder="Contoh: 081234567890" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Tahun Berdiri & Jumlah Santri Aktif</label>
+                            <input type="text" id="infoSantri" placeholder="Contoh: Berdiri 2010 • 120 Santri" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Dusun / Jalan <span class="text-red-500">*</span></label>
+                            <input type="text" id="dusun" required placeholder="Contoh: Dusun Krajan RT 02 RW 01" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Desa / Kelurahan <span class="text-red-500">*</span></label>
+                            <input type="text" id="desa" required placeholder="Contoh: Sumberanyar" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Kecamatan <span class="text-red-500">*</span></label>
+                            <input type="text" id="kecamatan" required placeholder="Contoh: Banyuputih" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Kabupaten / Kota <span class="text-red-500">*</span></label>
+                            <input type="text" id="kabupaten" required placeholder="Contoh: Kabupaten Situbondo" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Provinsi <span class="text-red-500">*</span></label>
+                            <input type="text" id="provinsi" required value="Jawa Timur" placeholder="Contoh: Jawa Timur" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 2: DATA PENANGGUNG JAWAB / PIMPINAN LEMBAGA -->
+                <div id="step-2" class="step-content hidden p-6 sm:p-8 space-y-6">
+                    <div class="border-b border-slate-100 pb-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Bagian 2 dari 5</span>
+                        <h3 class="text-xl font-bold text-emerald-950 mt-0.5">Data Pimpinan & Penanggung Jawab Harian</h3>
+                        <p class="text-sm text-slate-500">Pihak pimpinan yang bertanggung jawab penuh atas pembinaan dan keamanan Guru Tugas selama bertugas.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Lengkap Pimpinan (beserta gelar) <span class="text-red-500">*</span></label>
+                            <input type="text" id="namaPimpinan" required placeholder="Contoh: KH. Ahmad Fauzi, S.Pd.I" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Jabatan di Lembaga <span class="text-red-500">*</span></label>
+                            <select id="jabatanPimpinan" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition bg-white">
+                                <option value="">-- Pilih Jabatan --</option>
+                                <option value="Pengasuh Pondok Pesantren">Pengasuh Pondok Pesantren</option>
+                                <option value="Ketua Yayasan">Ketua Yayasan</option>
+                                <option value="Kepala Madrasah / Sekolah">Kepala Madrasah / Sekolah</option>
+                                <option value="Ketua Takmir Masjid / Musholla">Ketua Takmir Masjid / Musholla</option>
+                                <option value="Koordinator Pendidikan">Koordinator Pendidikan</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Nomor HP / WhatsApp Pimpinan <span class="text-red-500">*</span></label>
+                            <input type="tel" id="hpPimpinan" required placeholder="Contoh: 085234567891" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Penanggung Jawab Harian (PJ) <span class="text-slate-400 font-normal">(Jika berbeda)</span></label>
+                            <input type="text" id="namaPJ" placeholder="Contoh: Ust. Muhammad Ridwan" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Nomor HP / WhatsApp PJ Harian</label>
+                            <input type="tel" id="hpPJ" placeholder="Contoh: 085234567892" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition">
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Alamat Email Aktif <span class="text-slate-400 font-normal">(Opsional, untuk pengiriman surat balasan)</span></label>
+                            <input type="email" id="emailPimpinan" placeholder="Contoh: madrasahalhidayah@gmail.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 3: RINCIAN KEBUTUHAN GURU TUGAS -->
+                <div id="step-3" class="step-content hidden p-6 sm:p-8 space-y-6">
+                    <div class="border-b border-slate-100 pb-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Bagian 3 dari 5</span>
+                        <h3 class="text-xl font-bold text-emerald-950 mt-0.5">Rincian Kebutuhan Guru Tugas</h3>
+                        <p class="text-sm text-slate-500">Tentukan jumlah personil, jenis kelamin, kualifikasi bidang tugas, serta jenjang santri yang dibina.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Jumlah Guru Tugas <span class="text-red-500">*</span></label>
+                            <div class="relative">
+                                <input type="number" id="jumlahGT" min="1" max="10" value="1" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition">
+                                <span class="absolute right-4 top-2.5 text-sm text-slate-500 font-medium">Orang</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Jenis Kelamin GT <span class="text-red-500">*</span></label>
+                            <select id="jenisKelaminGT" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition bg-white">
+                                <option value="Putra (Laki-laki)">Putra (Laki-laki)</option>
+                                <option value="Putri (Perempuan)">Putri (Perempuan)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Status / Lama Masa Tugas <span class="text-red-500">*</span></label>
+                            <select id="lamaTugas" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition bg-white">
+                                <option value="Pengajuan Baru (1 Tahun / 10 Bulan Efektif)">Pengajuan Baru (1 Tahun)</option>
+                                <option value="Perpanjangan Masa Tugas (Tahun ke-2)">Perpanjangan (Tahun ke-2)</option>
+                            </select>
+                        </div>
+
+                        <!-- Checkbox Bidang Tugas -->
+                        <div class="md:col-span-3">
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Bidang Tugas Utama yang Dibutuhkan <span class="text-red-500">*</span> <span class="text-xs font-normal text-slate-500">(Boleh pilih lebih dari satu)</span></label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="bidang-tugas-group">
+                                <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-cream-50 cursor-pointer transition">
+                                    <input type="checkbox" name="bidangTugas" value="Mengajar Madrasah Diniyah" class="w-4 h-4 text-emerald-800 rounded focus:ring-emerald-700">
+                                    <span class="text-sm font-medium text-slate-700">Mengajar Madrasah Diniyah</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-cream-50 cursor-pointer transition">
+                                    <input type="checkbox" name="bidangTugas" value="Tahfidz & Bimbingan Al-Qur'an" class="w-4 h-4 text-emerald-800 rounded focus:ring-emerald-700">
+                                    <span class="text-sm font-medium text-slate-700">Tahfidz & Bimbingan Al-Qur'an</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-cream-50 cursor-pointer transition">
+                                    <input type="checkbox" name="bidangTugas" value="Kajian Kitab Kuning (Sorogan/Bandongan)" class="w-4 h-4 text-emerald-800 rounded focus:ring-emerald-700">
+                                    <span class="text-sm font-medium text-slate-700">Kajian Kitab Kuning (Sorogan/Bandongan)</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-cream-50 cursor-pointer transition">
+                                    <input type="checkbox" name="bidangTugas" value="Imam Masjid / Musholla & Dakwah" class="w-4 h-4 text-emerald-800 rounded focus:ring-emerald-700">
+                                    <span class="text-sm font-medium text-slate-700">Imam Masjid / Musholla & Dakwah</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-cream-50 cursor-pointer transition sm:col-span-2">
+                                    <input type="checkbox" name="bidangTugas" value="Administrasi & Tata Usaha Pesantren/Madrasah" class="w-4 h-4 text-emerald-800 rounded focus:ring-emerald-700">
+                                    <span class="text-sm font-medium text-slate-700">Administrasi & Tata Usaha Pesantren/Madrasah</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Checkbox Tingkat Pendidikan Santri -->
+                        <div class="md:col-span-3">
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Tingkat Pendidikan Santri / Siswa yang Diajar <span class="text-red-500">*</span></label>
+                            <div class="flex flex-wrap gap-2.5" id="jenjang-santri-group">
+                                <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-cream-50 cursor-pointer">
+                                    <input type="checkbox" name="jenjangSantri" value="PAUD / TK / TPQ" class="w-4 h-4 text-emerald-800 rounded">
+                                    <span class="text-sm text-slate-700">PAUD / TK / TPQ</span>
+                                </label>
+                                <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-cream-50 cursor-pointer">
+                                    <input type="checkbox" name="jenjangSantri" value="MI / SD / Ula" class="w-4 h-4 text-emerald-800 rounded">
+                                    <span class="text-sm text-slate-700">MI / SD / Ula</span>
+                                </label>
+                                <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-cream-50 cursor-pointer">
+                                    <input type="checkbox" name="jenjangSantri" value="MTs / SMP / Wustho" class="w-4 h-4 text-emerald-800 rounded">
+                                    <span class="text-sm text-slate-700">MTs / SMP / Wustho</span>
+                                </label>
+                                <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-cream-50 cursor-pointer">
+                                    <input type="checkbox" name="jenjangSantri" value="MA / SMA / Ulya" class="w-4 h-4 text-emerald-800 rounded">
+                                    <span class="text-sm text-slate-700">MA / SMA / Ulya</span>
+                                </label>
+                                <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-cream-50 cursor-pointer">
+                                    <input type="checkbox" name="jenjangSantri" value="Masyarakat Umum" class="w-4 h-4 text-emerald-800 rounded">
+                                    <span class="text-sm text-slate-700">Masyarakat Umum</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 4: FASILITAS & JAMINAN UNTUK GURU TUGAS -->
+                <div id="step-4" class="step-content hidden p-6 sm:p-8 space-y-6">
+                    <div class="border-b border-slate-100 pb-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Bagian 4 dari 5</span>
+                        <h3 class="text-xl font-bold text-emerald-950 mt-0.5">Fasilitas & Jaminan untuk Guru Tugas</h3>
+                        <p class="text-sm text-slate-500">Keterangan fasilitas kelayakan hidup, keamanan, dan kesehatan yang disediakan oleh lembaga pemohon.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Fasilitas Tempat Tinggal / Asrama <span class="text-red-500">*</span></label>
+                            <select id="tempatTinggal" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition bg-white">
+                                <option value="Tersedia (Kamar Khusus / Asrama Layak)">Tersedia (Kamar Khusus / Asrama Layak)</option>
+                                <option value="Tersedia (Menyatu dengan Kediaman Pengasuh/Takmir)">Tersedia (Menyatu dengan Kediaman Pengasuh/Takmir)</option>
+                                <option value="Tidak Tersedia (Perlu Koordinasi)">Tidak Tersedia (Perlu Koordinasi)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Jaminan Konsumsi / Makan Sehari-hari <span class="text-red-500">*</span></label>
+                            <select id="konsumsi" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition bg-white">
+                                <option value="Ditanggung Penuh Lembaga (3x Sehari)">Ditanggung Penuh Lembaga (3x Sehari)</option>
+                                <option value="Ditanggung Sebagian / Diberi Bahan Pokok">Ditanggung Sebagian / Diberi Bahan Pokok</option>
+                                <option value="Mandiri (Diganti Uang Makan)">Mandiri (Diganti Uang Makan)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Bisyaroh / Uang Saku Bulanan <span class="text-red-500">*</span></label>
+                            <input type="text" id="bisyaroh" required placeholder="Contoh: Rp 750.000 / bulan" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Jaminan Keamanan, Kesehatan & Transportasi <span class="text-red-500">*</span></label>
+                            <select id="jaminanKesehatan" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition bg-white">
+                                <option value="Dijamin Penuh oleh Pimpinan Lembaga (Termasuk Transportasi PP)">Dijamin Penuh oleh Pimpinan Lembaga</option>
+                                <option value="Fasilitas Pengobatan Dasar / Puskesmas">Fasilitas Pengobatan Dasar / Puskesmas</option>
+                            </select>
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Catatan Tambahan / Jadwal Mengajar & Lingkungan</label>
+                            <textarea id="catatanFasilitas" rows="3" placeholder="Jelaskan secara singkat jadwal mengajar harian, kondisi lingkungan sosial, atau kebutuhan khusus lainnya..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 5: UPLOAD DOKUMEN PENDUKUNG & PERNYATAAN -->
+                <div id="step-5" class="step-content hidden p-6 sm:p-8 space-y-6">
+                    <div class="border-b border-slate-100 pb-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Bagian 5 dari 5</span>
+                        <h3 class="text-xl font-bold text-emerald-950 mt-0.5">Lampiran Berkas & Pernyataan Kesanggupan</h3>
+                        <p class="text-sm text-slate-500">Unggah salinan berkas persyaratan (format PDF/JPG/PNG, maks. 5MB per file).</p>
+                    </div>
+
+                    <!-- Simulasi Upload Dokumen dengan Preview -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="border-2 border-dashed border-slate-300 rounded-xl p-4 bg-cream-50/60 hover:border-emerald-700 transition flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Wajib</span>
+                                    <i data-lucide="file-text" class="w-5 h-5 text-emerald-800"></i>
+                                </div>
+                                <h4 class="text-sm font-bold text-slate-800">Surat Permohonan Resmi</h4>
+                                <p class="text-xs text-slate-500 mt-1">Ditujukan kepada Pengasuh PP. Miftahut Tholibin (berstempel lembaga).</p>
+                            </div>
+                            <div class="mt-4">
+                                <label class="block w-full text-center px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer shadow-sm">
+                                    <span id="label-file-1">Pilih File Berkas</span>
+                                    <input type="file" id="fileSurat" accept=".pdf,.jpg,.jpeg,.png" onchange="handleFilePreview(this, 'preview-1', 'label-file-1')" class="hidden">
+                                </label>
+                                <div id="preview-1" class="mt-2 text-xs text-emerald-800 font-medium truncate hidden"></div>
+                            </div>
+                        </div>
+
+                        <div class="border-2 border-dashed border-slate-300 rounded-xl p-4 bg-cream-50/60 hover:border-emerald-700 transition flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Wajib</span>
+                                    <i data-lucide="building-2" class="w-5 h-5 text-emerald-800"></i>
+                                </div>
+                                <h4 class="text-sm font-bold text-slate-800">Profil Lembaga</h4>
+                                <p class="text-xs text-slate-500 mt-1">Berisi sejarah singkat, struktur pengurus, dan jumlah santri/siswa aktif.</p>
+                            </div>
+                            <div class="mt-4">
+                                <label class="block w-full text-center px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer shadow-sm">
+                                    <span id="label-file-2">Pilih File Berkas</span>
+                                    <input type="file" id="fileProfil" accept=".pdf,.jpg,.jpeg,.png" onchange="handleFilePreview(this, 'preview-2', 'label-file-2')" class="hidden">
+                                </label>
+                                <div id="preview-2" class="mt-2 text-xs text-emerald-800 font-medium truncate hidden"></div>
+                            </div>
+                        </div>
+
+                        <div class="border-2 border-dashed border-slate-300 rounded-xl p-4 bg-cream-50/60 hover:border-emerald-700 transition flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Wajib</span>
+                                    <i data-lucide="shield-check" class="w-5 h-5 text-emerald-800"></i>
+                                </div>
+                                <h4 class="text-sm font-bold text-slate-800">Foto Asrama & Pernyataan</h4>
+                                <p class="text-xs text-slate-500 mt-1">Foto kamar tinggal GT & surat kesanggupan bermaterai Rp 10.000.</p>
+                            </div>
+                            <div class="mt-4">
+                                <label class="block w-full text-center px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer shadow-sm">
+                                    <span id="label-file-3">Pilih File Berkas</span>
+                                    <input type="file" id="filePernyataan" accept=".pdf,.jpg,.jpeg,.png" onchange="handleFilePreview(this, 'preview-3', 'label-file-3')" class="hidden">
+                                </label>
+                                <div id="preview-3" class="mt-2 text-xs text-emerald-800 font-medium truncate hidden"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Akad / Pernyataan Persetujuan (Teks Dinamis dari CMS Admin) -->
+                    <div class="bg-emerald-950 text-cream-50 rounded-xl p-5 border border-emerald-800 space-y-3">
+                        <h4 class="font-bold text-gold-400 text-sm flex items-center gap-2">
+                            <i data-lucide="scroll-text" class="w-4 h-4"></i>
+                            Ikrar & Pernyataan Pimpinan Lembaga Pemohon
+                        </h4>
+                        <p id="ui-teks-akad" class="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
+                            Dengan ini kami menyatakan bahwa seluruh data yang diisi adalah benar. Apabila permohonan ini disetujui, kami bersedia mematuhi seluruh tata tertib, aturan kedisiplinan, jadwal penjemputan/pemulangan, serta menjaga kehormatan dan keselamatan Guru Tugas Pondok Pesantren Miftahut Tholibin selama masa pengabdian.
+                        </p>
+                        <label class="flex items-start gap-3 pt-2 cursor-pointer select-none">
+                            <input type="checkbox" id="persetujuanAkad" required class="w-5 h-5 mt-0.5 rounded text-gold-500 focus:ring-gold-400 bg-emerald-900 border-emerald-600">
+                            <span class="text-xs sm:text-sm font-semibold text-white">
+                                Saya menyetujui dan bersedia mematuhi segala ketentuan Urusan Guru Tugas (UGT) <span class="ui-nama-pesantren-inline">Pondok Pesantren Miftahut Tholibin</span>. <span class="text-gold-400">*</span>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Navigation Footer Buttons -->
+                <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex items-center justify-between gap-3">
+                    <button type="button" id="btn-prev" onclick="prevStep()" class="hidden items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-semibold text-sm hover:bg-slate-100 transition">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        <span>Sebelumnya</span>
+                    </button>
+                    <div class="flex-1"></div>
+                    <button type="button" id="btn-next" onclick="nextStep()" class="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-semibold text-sm shadow-sm transition">
+                        <span>Selanjutnya</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                    <button type="submit" id="btn-submit" class="hidden items-center gap-2 px-6 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-emerald-950 font-bold text-sm shadow-md transition">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        <span>Kirim Pengajuan Sekarang</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- VIEW 2: DASHBOARD PEMANTAUAN & VERIFIKASI PENGAJUAN            -->
+        <!-- ============================================================== -->
+        <section id="view-status" class="hidden space-y-6">
+            
+            <!-- Info Mode Publik vs Admin -->
+            <div id="status-mode-notice" class="bg-white dynamic-card p-4 border border-cream-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-600">
+                    <i data-lucide="eye" class="w-4 h-4 text-emerald-700 shrink-0"></i>
+                    <span>Anda berada dalam <strong>Mode Pengunjung</strong> (dapat mencari status & mencetak bukti pendaftaran). Login Admin untuk memverifikasi atau menghapus data.</span>
+                </div>
+                <button onclick="openLoginModal()" class="text-xs font-bold text-emerald-800 hover:underline shrink-0">Login Admin &rarr;</button>
+            </div>
+
+            <!-- Ringkasan Statistik -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white dynamic-card p-4 sm:p-5 border border-cream-200 shadow-sm">
+                    <p class="text-xs font-semibold text-slate-500 uppercase">Total Pengajuan</p>
+                    <p id="stat-total" class="text-2xl sm:text-3xl font-extrabold text-emerald-950 mt-1">0</p>
+                </div>
+                <div class="bg-white dynamic-card p-4 sm:p-5 border border-cream-200 shadow-sm">
+                    <p class="text-xs font-semibold text-amber-600 uppercase">Menunggu Verifikasi</p>
+                    <p id="stat-pending" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">0</p>
+                </div>
+                <div class="bg-white dynamic-card p-4 sm:p-5 border border-cream-200 shadow-sm">
+                    <p class="text-xs font-semibold text-emerald-700 uppercase">Disetujui</p>
+                    <p id="stat-approved" class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-1">0</p>
+                </div>
+                <div class="bg-white dynamic-card p-4 sm:p-5 border border-cream-200 shadow-sm">
+                    <p class="text-xs font-semibold text-rose-600 uppercase">Ditolak / Revisi</p>
+                    <p id="stat-rejected" class="text-2xl sm:text-3xl font-extrabold text-rose-600 mt-1">0</p>
+                </div>
+            </div>
+
+            <!-- Filter & Pencarian -->
+            <div class="bg-white dynamic-card p-4 sm:p-5 border border-cream-200 shadow-sm flex flex-col md:flex-row gap-3 justify-between items-center">
+                <div class="relative w-full md:w-96">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
+                    <input type="text" id="searchInput" oninput="renderSubmissions()" placeholder="Cari nomor registrasi, nama lembaga, atau pimpinan..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-300 text-sm focus:border-emerald-700 outline-none">
+                </div>
+                <div class="flex items-center gap-2 w-full md:w-auto">
+                    <select id="filterStatus" onchange="renderSubmissions()" class="w-full md:w-auto px-4 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:border-emerald-700 outline-none font-medium text-slate-700">
+                        <option value="ALL">Semua Status Pengajuan</option>
+                        <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
+                        <option value="Disetujui">Disetujui</option>
+                        <option value="Ditolak">Ditolak</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Daftar Pengajuan -->
+            <div id="submissions-list" class="space-y-4">
+                <!-- Diisi melalui JavaScript -->
+            </div>
+
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- VIEW 3: PANEL CMS ADMIN (EDIT LOGO, TEKS, TEMA & BACKUP DATA)  -->
+        <!-- ============================================================== -->
+        <section id="view-cms" class="hidden space-y-6">
+            
+            <div class="bg-emerald-950 text-white dynamic-card p-6 shadow-md border border-emerald-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Administrator Control Panel</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Pengaturan Tampilan, Logo & Konten Website</h2>
+                    <p class="text-xs sm:text-sm text-emerald-200 mt-1">Perubahan yang disimpan di sini akan langsung memperbarui tampilan halaman utama maupun kop Surat Tanda Terima cetak.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="resetCMSDefaults()" class="px-4 py-2 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-emerald-200 border border-emerald-700 text-xs font-semibold transition">
+                        Reset Default Pabrik
+                    </button>
+                    <button type="button" onclick="saveCMSForm()" class="flex items-center gap-1.5 px-5 py-2 rounded-xl bg-gold-500 hover:bg-gold-600 text-emerald-950 font-bold text-xs sm:text-sm shadow transition">
+                        <i data-lucide="save" class="w-4 h-4"></i>
+                        <span>Simpan Semua Perubahan</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <!-- Kolom Kiri: Logo & Tema Warna -->
+                <div class="space-y-6">
+                    <!-- Card Ganti Logo -->
+                    <div class="bg-white dynamic-card p-6 border border-cream-200 shadow-sm space-y-4">
+                        <h3 class="font-bold text-emerald-950 text-base flex items-center gap-2 border-b border-slate-100 pb-3">
+                            <i data-lucide="image" class="w-4 h-4 text-gold-600"></i>
+                            Logo Pondok Pesantren
+                        </h3>
+                        
+                        <div class="flex flex-col items-center p-4 bg-cream-50 rounded-xl border border-cream-200">
+                            <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 p-1 shadow">
+                                <div id="cms-logo-preview" class="w-full h-full bg-emerald-950 rounded-xl flex items-center justify-center p-2 overflow-hidden">
+                                    <!-- Preview logo -->
+                                </div>
+                            </div>
+                            <span class="text-[11px] text-slate-500 mt-2">Preview Logo Saat Ini</span>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Upload File Logo (JPG / PNG / SVG)</label>
+                                <input type="file" id="cms-logo-file" accept="image/*" onchange="handleAdminLogoUpload(this)" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-800 hover:file:bg-emerald-100 cursor-pointer border border-slate-200 rounded-xl p-1">
+                                <p class="text-[11px] text-slate-400 mt-1">Disarankan rasio 1:1 (persegi), ukuran maksimal 1 MB agar penyimpanan lokal optimal.</p>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Atau Masukkan URL Gambar Logo</label>
+                                <input type="url" id="cms-logo-url" placeholder="https://contoh.com/logo-pesantren.png" oninput="handleAdminLogoUrl(this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:border-emerald-700 outline-none">
+                            </div>
+                            <button type="button" onclick="clearCustomLogo()" class="w-full py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+                                Gunakan Logo Bawaan (SVG Kubah & Kitab)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card Kustomisasi Warna & Sudut -->
+                    <div class="bg-white dynamic-card p-6 border border-cream-200 shadow-sm space-y-4">
+                        <h3 class="font-bold text-emerald-950 text-base flex items-center gap-2 border-b border-slate-100 pb-3">
+                            <i data-lucide="palette" class="w-4 h-4 text-gold-600"></i>
+                            Tema Warna & Gaya Tampilan
+                        </h3>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-2">Pilih Skema Warna Utama</label>
+                            <div class="grid grid-cols-2 gap-2.5" id="theme-presets">
+                                <button type="button" onclick="selectThemePreset('emerald')" data-theme="emerald" class="theme-btn flex items-center gap-2 p-2.5 rounded-xl border-2 border-emerald-700 bg-emerald-50/50 text-left">
+                                    <span class="w-5 h-5 rounded-full bg-[#065f46] border border-amber-400 shrink-0"></span>
+                                    <span class="text-xs font-bold text-slate-800">Hijau Pesantren</span>
+                                </button>
+                                <button type="button" onclick="selectThemePreset('navy')" data-theme="navy" class="theme-btn flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-left">
+                                    <span class="w-5 h-5 rounded-full bg-[#1e3a8a] border border-amber-400 shrink-0"></span>
+                                    <span class="text-xs font-bold text-slate-800">Biru Klasik</span>
+                                </button>
+                                <button type="button" onclick="selectThemePreset('teal')" data-theme="teal" class="theme-btn flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-left">
+                                    <span class="w-5 h-5 rounded-full bg-[#115e59] border border-amber-400 shrink-0"></span>
+                                    <span class="text-xs font-bold text-slate-800">Teal Tosca</span>
+                                </button>
+                                <button type="button" onclick="selectThemePreset('brown')" data-theme="brown" class="theme-btn flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-left">
+                                    <span class="w-5 h-5 rounded-full bg-[#5c3a21] border border-amber-400 shrink-0"></span>
+                                    <span class="text-xs font-bold text-slate-800">Cokelat Kitab</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Gaya Sudut Kartu (Border Radius)</label>
+                            <select id="cms-radius" onchange="previewRadius(this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white outline-none">
+                                <option value="1rem">Modern Membulat (Rounded - Default)</option>
+                                <option value="0.375rem">Formal Tegas (Semi-Sharp)</option>
+                                <option value="1.5rem">Ekstra Lembut (Soft Pill)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Ubah PIN / Password Admin</label>
+                            <input type="text" id="cms-admin-pin" placeholder="Minimal 4 karakter" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:border-emerald-700 outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Card Backup & Restore JSON -->
+                    <div class="bg-white dynamic-card p-6 border border-cream-200 shadow-sm space-y-3">
+                        <h3 class="font-bold text-emerald-950 text-base flex items-center gap-2 border-b border-slate-100 pb-3">
+                            <i data-lucide="database" class="w-4 h-4 text-gold-600"></i>
+                            Backup & Restore Database (JSON)
+                        </h3>
+                        <p class="text-xs text-slate-500">Unduh seluruh data pengajuan & pengaturan tampilan ke file JSON untuk arsip komputer, atau pulihkan dari file backup.</p>
+                        <div class="flex flex-col gap-2 pt-1">
+                            <button type="button" onclick="exportBackupJSON()" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold transition">
+                                <i data-lucide="download" class="w-4 h-4"></i>
+                                <span>Export / Download Backup (.JSON)</span>
+                            </button>
+                            <label class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-cream-100 hover:bg-cream-200 text-emerald-950 border border-cream-200 text-xs font-bold cursor-pointer transition">
+                                <i data-lucide="upload" class="w-4 h-4"></i>
+                                <span>Import / Restore dari File (.JSON)</span>
+                                <input type="file" accept=".json" onchange="importBackupJSON(this)" class="hidden">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan (2 Kolom): Edit Teks & Konten -->
+                <div class="lg:col-span-2 bg-white dynamic-card p-6 border border-cream-200 shadow-sm space-y-5">
+                    <h3 class="font-bold text-emerald-950 text-base flex items-center gap-2 border-b border-slate-100 pb-3">
+                        <i data-lucide="edit-3" class="w-4 h-4 text-gold-600"></i>
+                        Edit Identitas Kop, Teks Sambutan & Ketentuan
+                    </h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Kalimat Pembuka (Arab / Salam)</label>
+                            <input type="text" id="cms-kalimat-pembuka" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-arabic text-right focus:border-emerald-700 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Sub-Judul Atas Kop</label>
+                            <input type="text" id="cms-sub-lembaga" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-emerald-700 outline-none">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Utama Pondok Pesantren</label>
+                            <input type="text" id="cms-nama-pesantren" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold focus:border-emerald-700 outline-none">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Unit / Layanan (Sub-judul Kop)</label>
+                            <input type="text" id="cms-nama-unit" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-emerald-700 outline-none">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Alamat Lengkap & Email Pesantren</label>
+                            <input type="text" id="cms-alamat-pesantren" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-emerald-700 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Periode Tahun Ajaran (Top Bar)</label>
+                            <input type="text" id="cms-periode" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-emerald-700 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Info Kontak / WhatsApp Sekretariat</label>
+                            <input type="text" id="cms-kontak" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-emerald-700 outline-none">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Judul Banner Informasi Halaman Utama</label>
+                            <input type="text" id="cms-banner-judul" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-emerald-700 outline-none">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Pengantar Formulir</label>
+                            <textarea id="cms-banner-deskripsi" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-emerald-700 outline-none"></textarea>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Teks Ikrar / Akad Pernyataan Pemohon (Tahap 5)</label>
+                            <textarea id="cms-teks-akad" rows="3" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-emerald-700 outline-none"></textarea>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Teks Footer Bawah</label>
+                            <input type="text" id="cms-footer-teks" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-emerald-700 outline-none">
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 flex justify-end">
+                        <button type="button" onclick="saveCMSForm()" class="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-sm shadow transition">
+                            <i data-lucide="check-circle" class="w-4 h-4"></i>
+                            <span>Terapkan & Simpan Pengaturan</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-emerald-950 text-emerald-200/80 py-6 px-4 mt-12 border-t border-emerald-900">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-center sm:text-left">
+            <div>
+                <p id="ui-footer-judul" class="font-bold text-white text-sm">Urusan Guru Tugas (UGT) - Pondok Pesantren Miftahut Tholibin</p>
+                <p id="ui-footer-sub" class="mt-0.5">Mengabdi untuk Agama, Nusa, dan Bangsa melalui Pendidikan Pesantren.</p>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="toggleInstallModal(true)" class="text-gold-400 hover:underline">Instalasi & Arsitektur Database</button>
+                <span>•</span>
+                <p>&copy; 2026 <span class="ui-nama-pesantren-inline">PP. Miftahut Tholibin</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================== -->
+    <!-- MODAL 1: LOGIN ADMIN                                           -->
+    <!-- ============================================================== -->
+    <div id="login-modal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-cream-200 overflow-hidden">
+            <div class="bg-emerald-950 text-white px-6 py-4 flex items-center justify-between">
+                <h3 class="font-bold text-base flex items-center gap-2">
+                    <i data-lucide="shield" class="w-5 h-5 text-gold-400"></i>
+                    Login Administrator UGT
+                </h3>
+                <button onclick="closeLoginModal()" class="p-1 rounded-lg hover:bg-emerald-800 text-emerald-200">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="processAdminLogin(event)" class="p-6 space-y-4">
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    Masuk sebagai Admin untuk mengedit logo pesantren, mengubah teks tampilan, memverifikasi pengajuan masuk, dan mencadangkan database.
+                </p>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Masukkan PIN / Password Admin</label>
+                    <input type="password" id="admin-pin-input" required placeholder="Masukkan PIN..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none text-sm">
+                    <p class="text-[11px] text-amber-700 bg-amber-50 px-3 py-1.5 rounded-lg mt-2 border border-amber-200">
+                        <strong>Petunjuk Default:</strong> Gunakan PIN <code class="font-mono font-bold">admin123</code> (dapat diubah di menu Pengaturan CMS).
+                    </p>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeLoginModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-600 hover:bg-slate-50">Batal</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold shadow">Masuk Panel Admin</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- MODAL 2: PANDUAN & SYARAT PENGAJUAN                            -->
+    <!-- ============================================================== -->
+    <div id="guide-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-cream-200">
+            <div class="bg-emerald-900 text-white px-6 py-4 flex items-center justify-between sticky top-0">
+                <h3 class="font-bold text-lg flex items-center gap-2">
+                    <i data-lucide="book-open" class="w-5 h-5 text-gold-400"></i>
+                    Panduan & Syarat Pengajuan Guru Tugas
+                </h3>
+                <button onclick="toggleGuideModal(false)" class="p-1.5 rounded-lg hover:bg-emerald-800 text-emerald-200 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4 text-sm text-slate-700 leading-relaxed">
+                <div class="bg-cream-100 p-4 rounded-xl border border-cream-200">
+                    <h4 class="font-bold text-emerald-950 mb-1">A. Ketentuan Umum Lembaga Pemohon</h4>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Lembaga pemohon berhaluan <strong>Ahlussunnah Wal Jama'ah An-Nahdliyah</strong>.</li>
+                        <li>Memiliki kegiatan pendidikan aktif (Madrasah Diniyah, TPQ, Pondok Pesantren, atau Takmir Masjid/Musholla).</li>
+                        <li>Mengajukan permohonan secara resmi minimal 1 bulan sebelum jadwal pemberangkatan Guru Tugas.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-emerald-950 mb-1">B. Kewajiban & Tanggung Jawab Lembaga</h4>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Menyediakan tempat tinggal (kamar/asrama) yang layak, bersih, dan terpisah dari santri lawan jenis.</li>
+                        <li>Menjamin konsumsi sehari-hari serta bisyaroh (uang saku bulanan) yang layak sesuai kesepakatan.</li>
+                        <li>Menjaga keamanan, kesehatan, serta membimbing Guru Tugas dalam bermasyarakat.</li>
+                        <li>Tidak membebani Guru Tugas dengan pekerjaan di luar tugas pendidikan/dakwah tanpa izin pengurus UGT.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-emerald-950 mb-1">C. Alur Verifikasi</h4>
+                    <p>Setelah formulir dikirim, tim Urusan Guru Tugas (UGT) akan melakukan verifikasi berkas dan survei kelayakan (jika diperlukan). Status pengajuan dapat dipantau langsung melalui tab <strong>Cek Status & Data</strong>.</p>
+                </div>
+            </div>
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 text-right">
+                <button onclick="toggleGuideModal(false)" class="px-5 py-2 rounded-xl bg-emerald-800 text-white font-semibold text-sm hover:bg-emerald-900">Saya Mengerti</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- MODAL 3: PANDUAN INSTALASI & PENJELASAN DATABASE               -->
+    <!-- ============================================================== -->
+    <div id="install-modal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-cream-200">
+            <div class="bg-emerald-950 text-white px-6 py-4 flex items-center justify-between sticky top-0 z-10">
+                <h3 class="font-bold text-base sm:text-lg flex items-center gap-2">
+                    <i data-lucide="server" class="w-5 h-5 text-gold-400"></i>
+                    Panduan Instalasi & Penjelasan Arsitektur Database
+                </h3>
+                <button onclick="toggleInstallModal(false)" class="p-1.5 rounded-lg hover:bg-emerald-800 text-emerald-200 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-6 text-sm text-slate-700 leading-relaxed">
+                
+                <!-- Bagian 1: Cara Instalasi -->
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2 text-emerald-950 font-extrabold text-base border-b border-slate-200 pb-2">
+                        <span class="w-6 h-6 rounded-full bg-emerald-800 text-white text-xs flex items-center justify-center">1</span>
+                        Cara Instalasi & Menjalankan Aplikasi
+                    </div>
+                    <p>Aplikasi ini dibangun dengan arsitektur <strong>Single-File Web Application (HTML5 + Tailwind CSS + Vanilla JS)</strong> sehingga sangat ringan, cepat, dan tidak memerlukan instalasi server rumit (seperti PHP/Composer/Node.js) untuk berjalan.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+                        <div class="bg-cream-50 p-4 rounded-xl border border-cream-200">
+                            <h4 class="font-bold text-emerald-900 mb-1.5">A. Instalasi Lokal (Offline / Komputer Sekretariat)</h4>
+                            <ol class="list-decimal pl-4 space-y-1 text-xs">
+                                <li>Simpan kode aplikasi ini menjadi satu file bernama <code class="bg-white px-1.5 py-0.5 rounded border font-mono">index.html</code>.</li>
+                                <li>Klik ganda (double-click) file <code class="font-mono">index.html</code> tersebut.</li>
+                                <li>Aplikasi otomatis terbuka di browser (Google Chrome / Edge / Firefox) dan siap digunakan.</li>
+                            </ol>
+                        </div>
+                        <div class="bg-cream-50 p-4 rounded-xl border border-cream-200">
+                            <h4 class="font-bold text-emerald-900 mb-1.5">B. Deploy Online (Hosting / Subdomain Pesantren)</h4>
+                            <ol class="list-decimal pl-4 space-y-1 text-xs">
+                                <li><strong>cPanel Hosting:</strong> Login cPanel &rarr; <em>File Manager</em> &rarr; masuk folder <code class="font-mono">public_html</code> (atau subdomain <code class="font-mono">ugt.miftahuttholibin.ac.id</code>) &rarr; upload file <code class="font-mono">index.html</code>.</li>
+                                <li><strong>Gratis (GitHub Pages / Netlify / Vercel):</strong> Upload <code class="font-mono">index.html</code> ke repositori GitHub atau drag-and-drop folder ke Netlify Drop, maka link publik langsung aktif dalam 30 detik.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bagian 2: Penjelasan Database -->
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2 text-emerald-950 font-extrabold text-base border-b border-slate-200 pb-2">
+                        <span class="w-6 h-6 rounded-full bg-emerald-800 text-white text-xs flex items-center justify-center">2</span>
+                        Penjelasan Database yang Digunakan
+                    </div>
+                    <p>Saat ini aplikasi menggunakan <strong>Browser LocalStorage NoSQL Document Store</strong> (penyimpanan lokal terstruktur berbasis JSON di dalam browser perangkat) yang terbagi menjadi <strong>2 koleksi (tabel) utama</strong>:</p>
+                    
+                    <div class="bg-slate-900 text-slate-100 p-4 rounded-xl font-mono text-xs overflow-x-auto space-y-2">
+                        <p class="text-gold-400 font-bold">// 1. Tabel Data Pengajuan (Key: "pp_miftahut_tholibin_ugt_data_v1")</p>
+                        <pre class="text-emerald-300">{
+  "id": "UGT-2026-841",
+  "namaLembaga": "Madrasah Diniyah Al-Mubarok",
+  "namaPimpinan": "KH. Moh. Syafi'i",
+  "jumlahGT": 2,
+  "bidangTugas": ["Madrasah Diniyah", "Kitab Kuning"],
+  "status": "Disetujui"
+}</pre>
+                        <p class="text-gold-400 font-bold pt-2">// 2. Tabel Pengaturan CMS & Logo (Key: "pp_miftahut_tholibin_cms_v1")</p>
+                        <pre class="text-sky-300">{
+  "namaPesantren": "PONDOK PESANTREN MIFTAHUT THOLIBIN",
+  "logoBase64": "data:image/png;base64,...",
+  "theme": "emerald",
+  "adminPin": "admin123"
+}</pre>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1 text-xs">
+                        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                            <h5 class="font-bold text-emerald-950 mb-1">Kelebihan LocalStorage + JSON Backup:</h5>
+                            <ul class="list-disc pl-4 space-y-1 text-emerald-900">
+                                <li>Gratis selamanya (tanpa biaya sewa server database bulanan).</li>
+                                <li>Sangat cepat (0 ms latensi) dan tetap jalan meski koneksi internet terputus.</li>
+                                <li>Dilengkapi fitur <strong>Export/Import JSON</strong> di Panel Admin untuk memindahkan data antar komputer.</li>
+                            </ul>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+                            <h5 class="font-bold text-amber-950 mb-1">Keterbatasan & Opsi Upgrade Cloud:</h5>
+                            <ul class="list-disc pl-4 space-y-1 text-amber-900">
+                                <li>Data tersimpan per perangkat/browser (tidak otomatis tersinkron antar HP pendaftar dan laptop admin jika belum dihubungkan ke server).</li>
+                                <li><strong>Solusi Produksi Massal:</strong> Untuk sinkronisasi online multi-perangkat, fungsi <code class="font-mono">getSubmissions()</code> dan <code class="font-mono">saveSubmissions()</code> dapat dihubungkan ke <strong>Firebase Firestore</strong>, <strong>Supabase (PostgreSQL)</strong>, atau <strong>Google Sheets API</strong>.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 text-right">
+                <button onclick="toggleInstallModal(false)" class="px-5 py-2 rounded-xl bg-emerald-800 text-white font-semibold text-sm hover:bg-emerald-900">Tutup Panduan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- MODAL 4: KONFIRMASI BERHASIL & CETAK BUKTI (SURAT TANDA TERIMA)-->
+    <!-- ============================================================== -->
+    <div id="receipt-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl">
+            
+            <!-- Toolbar Modal (Tidak ikut ter-print) -->
+            <div class="bg-emerald-900 text-white px-6 py-4 flex items-center justify-between sticky top-0 z-10 no-print">
+                <span class="font-bold text-base flex items-center gap-2">
+                    <i data-lucide="check-circle-2" class="w-5 h-5 text-gold-400"></i>
+                    Bukti Pendaftaran Pengajuan Guru Tugas
+                </span>
+                <div class="flex items-center gap-2">
+                    <button onclick="window.print()" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-600 text-emerald-950 font-bold text-xs shadow">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        <span>Cetak / Simpan PDF</span>
+                    </button>
+                    <button onclick="closeReceiptModal()" class="p-1.5 rounded-lg hover:bg-emerald-800 text-emerald-200">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Area yang akan dicetak (Mengikuti Logo & Kop CMS Terbaru) -->
+            <div id="print-area" class="p-6 sm:p-8 bg-white text-slate-900 space-y-5">
+                <!-- Kop Surat Bukti -->
+                <div class="border-b-2 border-slate-900 pb-4 flex items-center gap-4">
+                    <div id="rec-logo-box" class="w-16 h-16 rounded-xl bg-slate-100 border border-slate-300 flex items-center justify-center p-1.5 shrink-0 overflow-hidden">
+                        <!-- Diisi otomatis sesuai logo aktif -->
+                    </div>
+                    <div class="flex-1 text-center sm:text-left">
+                        <p id="rec-kop-unit" class="text-xs font-bold uppercase tracking-widest text-slate-600">Panitia Urusan Guru Tugas (UGT)</p>
+                        <h2 id="rec-kop-pesantren" class="text-xl font-extrabold uppercase tracking-tight text-slate-900">PONDOK PESANTREN MIFTAHUT THOLIBIN</h2>
+                        <p id="rec-kop-alamat" class="text-xs text-slate-600">Jl. Raya Pesantren No. 01, Kec. Kwanyar, Kab. Bangkalan, Jawa Timur</p>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <h3 class="font-bold text-base underline uppercase">TANDA TERIMA PENGAJUAN GURU TUGAS</h3>
+                    <p class="text-xs text-slate-600 mt-1">Nomor Registrasi: <strong id="rec-id" class="text-slate-900 font-mono text-sm">UGT-2026-001</strong></p>
+                </div>
+
+                <!-- Tabel Rincian -->
+                <table class="w-full text-xs sm:text-sm border-collapse border border-slate-300">
+                    <tbody>
+                        <tr class="border-b border-slate-300">
+                            <td class="p-2.5 bg-slate-50 font-semibold w-1/3 border-r border-slate-300">Tanggal Pengajuan</td>
+                            <td id="rec-date" class="p-2.5">-</td>
+                        </tr>
+                        <tr class="border-b border-slate-300">
+                            <td class="p-2.5 bg-slate-50 font-semibold border-r border-slate-300">Nama Lembaga Pemohon</td>
+                            <td id="rec-lembaga" class="p-2.5 font-bold">-</td>
+                        </tr>
+                        <tr class="border-b border-slate-300">
+                            <td class="p-2.5 bg-slate-50 font-semibold border-r border-slate-300">Alamat Lengkap</td>
+                            <td id="rec-alamat" class="p-2.5">-</td>
+                        </tr>
+                        <tr class="border-b border-slate-300">
+                            <td class="p-2.5 bg-slate-50 font-semibold border-r border-slate-300">Pimpinan / Penanggung Jawab</td>
+                            <td id="rec-pimpinan" class="p-2.5">-</td>
+                        </tr>
+                        <tr class="border-b border-slate-300">
+                            <td class="p-2.5 bg-slate-50 font-semibold border-r border-slate-300">Kebutuhan Guru Tugas</td>
+                            <td id="rec-kebutuhan" class="p-2.5">-</td>
+                        </tr>
+                        <tr class="border-b border-slate-300">
+                            <td class="p-2.5 bg-slate-50 font-semibold border-r border-slate-300">Bidang & Jenjang Tugas</td>
+                            <td id="rec-bidang" class="p-2.5">-</td>
+                        </tr>
+                        <tr class="border-b border-slate-300">
+                            <td class="p-2.5 bg-slate-50 font-semibold border-r border-slate-300">Fasilitas & Bisyaroh</td>
+                            <td id="rec-fasilitas" class="p-2.5">-</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2.5 bg-slate-50 font-semibold border-r border-slate-300">Status Verifikasi</td>
+                            <td id="rec-status" class="p-2.5 font-bold uppercase">-</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="text-xs text-slate-600 bg-slate-50 p-3 rounded border border-slate-200">
+                    <strong>Catatan Penting:</strong> Simpan tanda terima ini sebagai bukti pengajuan resmi. Panitia UGT <span class="ui-nama-pesantren-inline">Pondok Pesantren Miftahut Tholibin</span> akan menghubungi nomor WhatsApp Pimpinan Lembaga setelah proses verifikasi selesai.
+                </div>
+
+                <!-- Tanda Tangan -->
+                <div class="pt-4 flex justify-between text-xs text-center">
+                    <div class="w-44">
+                        <p>Pemohon / Pimpinan,</p>
+                        <div class="h-14"></div>
+                        <p id="rec-ttd-pimpinan" class="font-bold underline">( .............................. )</p>
+                    </div>
+                    <div class="w-52">
+                        <p>Sekretariat UGT<br><span class="ui-nama-pesantren-inline">PP. Miftahut Tholibin</span></p>
+                        <div class="h-12 flex items-center justify-center">
+                            <span class="px-2 py-0.5 border border-emerald-800 text-emerald-800 font-bold text-[10px] rounded uppercase -rotate-6">Terdaftar Secara Elektronik</span>
+                        </div>
+                        <p class="font-bold underline">Panitia Pelaksana UGT</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- TOAST NOTIFICATION                                             -->
+    <!-- ============================================================== -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-emerald-950 text-white px-5 py-3.5 rounded-xl shadow-xl border border-gold-500/50 flex items-center gap-3 max-w-sm">
+            <i id="toast-icon" data-lucide="check-circle" class="w-5 h-5 text-gold-400 shrink-0"></i>
+            <p id="toast-message" class="text-sm font-medium">Pesan notifikasi</p>
+        </div>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- JAVASCRIPT LOGIC (FORM, STATUS, CMS ADMIN & DATABASE)          -->
+    <!-- ============================================================== -->
+    <script>
+        lucide.createIcons();
+
+        // State Aplikasi
+        let currentStep = 1;
+        const totalSteps = 5;
+        let isAdminLoggedIn = false;
+        let tempLogoData = null;
+        let selectedThemeKey = 'emerald';
+
+        const STORAGE_KEY = 'pp_miftahut_tholibin_ugt_data_v1';
+        const CMS_STORAGE_KEY = 'pp_miftahut_tholibin_cms_v1';
+
+        // Preset Tema Warna
+        const THEME_PRESETS = {
+            emerald: {
+                primary: '#065f46',
+                primaryDark: '#064e3b',
+                primaryDeep: '#022c22',
+                accent: '#d97706',
+                accentLight: '#fbbf24',
+                accentDark: '#b45309'
+            },
+            navy: {
+                primary: '#1e40af',
+                primaryDark: '#1e3a8a',
+                primaryDeep: '#172554',
+                accent: '#d97706',
+                accentLight: '#fbbf24',
+                accentDark: '#b45309'
+            },
+            teal: {
+                primary: '#0f766e',
+                primaryDark: '#115e59',
+                primaryDeep: '#042f2e',
+                accent: '#eab308',
+                accentLight: '#facc15',
+                accentDark: '#ca8a04'
+            },
+            brown: {
+                primary: '#78350f',
+                primaryDark: '#5c3a21',
+                primaryDeep: '#29170a',
+                accent: '#d97706',
+                accentLight: '#fbbf24',
+                accentDark: '#b45309'
+            }
+        };
+
+        // Konfigurasi CMS Default
+        const DEFAULT_CMS = {
+            kalimatPembuka: 'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم',
+            subLembaga: 'Lembaga Pendidikan & Dakwah Islam',
+            namaPesantren: 'PONDOK PESANTREN MIFTAHUT THOLIBIN',
+            namaUnit: 'Sistem Informasi & Layanan Pengajuan Guru Tugas (UGT)',
+            alamatPesantren: 'Jl. Raya Pesantren No. 01, Desa Ketetang, Kec. Kwanyar, Kab. Bangkalan, Jawa Timur • Email: ugt@miftahuttholibin.ac.id',
+            periode: 'Tahun Ajaran 1447 - 1448 H / 2026 - 2027 M',
+            kontak: 'Sekretariat Urusan Guru Tugas (UGT): 0812-3456-7890',
+            bannerJudul: 'Assalamu\'alaikum Warahmatullahi Wabarakatuh',
+            bannerDeskripsi: 'Silakan lengkapi formulir permohonan Guru Tugas di bawah ini dengan data yang valid dan dapat dipertanggungjawabkan untuk proses verifikasi oleh Pengurus Pondok Pesantren Miftahut Tholibin.',
+            teksAkad: 'Dengan ini kami menyatakan bahwa seluruh data yang diisi adalah benar. Apabila permohonan ini disetujui, kami bersedia mematuhi seluruh tata tertib, aturan kedisiplinan, jadwal penjemputan/pemulangan, serta menjaga kehormatan dan keselamatan Guru Tugas Pondok Pesantren Miftahut Tholibin selama masa pengabdian.',
+            footerJudul: 'Urusan Guru Tugas (UGT) - Pondok Pesantren Miftahut Tholibin',
+            footerSub: 'Mengabdi untuk Agama, Nusa, dan Bangsa melalui Pendidikan Pesantren.',
+            logoData: null,
+            theme: 'emerald',
+            radius: '1rem',
+            adminPin: 'admin123'
+        };
+
+        // Data Awal Realistis (Dummy Data)
+        const initialDummyData = [
+            {
+                id: 'UGT-2026-841',
+                tanggal: '05 Desember 2026',
+                namaLembaga: 'Madrasah Diniyah Takmiliyah Al-Mubarok',
+                statusLembaga: 'Pondok Pesantren / Yayasan Islam',
+                telpLembaga: '081332901122',
+                infoSantri: 'Berdiri 2008 • 145 Santri',
+                alamat: 'Dusun Tengah, Desa Tambakrejo, Kec. Tongas, Kab. Probolinggo, Jawa Timur',
+                namaPimpinan: 'KH. Moh. Syafi\'i, M.Pd.I',
+                jabatanPimpinan: 'Pengasuh Pondok Pesantren',
+                hpPimpinan: '081332901122',
+                namaPJ: 'Ust. Zainal Abidin',
+                hpPJ: '081332901123',
+                emailPimpinan: 'madin.almubarok@gmail.com',
+                jumlahGT: 2,
+                jenisKelaminGT: 'Putra (Laki-laki)',
+                lamaTugas: 'Pengajuan Baru (1 Tahun / 10 Bulan Efektif)',
+                bidangTugas: ['Mengajar Madrasah Diniyah', 'Kajian Kitab Kuning (Sorogan/Bandongan)'],
+                jenjangSantri: ['MI / SD / Ula', 'MTs / SMP / Wustho'],
+                tempatTinggal: 'Tersedia (Kamar Khusus / Asrama Layak)',
+                konsumsi: 'Ditanggung Penuh Lembaga (3x Sehari)',
+                bisyaroh: 'Rp 800.000 / bulan per orang',
+                jaminanKesehatan: 'Dijamin Penuh oleh Pimpinan Lembaga (Termasuk Transportasi PP)',
+                catatanFasilitas: 'Lingkungan pesantren kondusif, tersedia kamar khusus guru tugas lengkap dengan lemari dan kasur.',
+                berkas: ['Surat_Permohonan_AlMubarok.pdf', 'Profil_Madin_2026.pdf', 'Pernyataan_Bermaterai.jpg'],
+                status: 'Disetujui'
+            },
+            {
+                id: 'UGT-2026-842',
+                tanggal: '08 Desember 2026',
+                namaLembaga: 'TPQ & Masjid Jami\' Baiturrahman',
+                statusLembaga: 'Takmir Masjid / Musholla',
+                telpLembaga: '085748992011',
+                infoSantri: 'Berdiri 2015 • 85 Santri',
+                alamat: 'Jl. Melati No. 14, Desa Sukodono, Kec. Karangrejo, Kab. Tulungagung, Jawa Timur',
+                namaPimpinan: 'Ust. Abdul Rochim',
+                jabatanPimpinan: 'Ketua Takmir Masjid / Musholla',
+                hpPimpinan: '085748992011',
+                namaPJ: '-',
+                hpPJ: '-',
+                emailPimpinan: 'takmir.baiturrahman@yahoo.com',
+                jumlahGT: 1,
+                jenisKelaminGT: 'Putra (Laki-laki)',
+                lamaTugas: 'Pengajuan Baru (1 Tahun / 10 Bulan Efektif)',
+                bidangTugas: ['Tahfidz & Bimbingan Al-Qur\'an', 'Imam Masjid / Musholla & Dakwah'],
+                jenjangSantri: ['PAUD / TK / TPQ', 'Masyarakat Umum'],
+                tempatTinggal: 'Tersedia (Menyatu dengan Kediaman Pengasuh/Takmir)',
+                konsumsi: 'Ditanggung Penuh Lembaga (3x Sehari)',
+                bisyaroh: 'Rp 700.000 / bulan',
+                jaminanKesehatan: 'Fasilitas Pengobatan Dasar / Puskesmas',
+                catatanFasilitas: 'Dibutuhkan guru tugas yang fasih tartil Al-Qur\'an untuk membina santri TPQ sore hari.',
+                berkas: ['Permohonan_GT_Baiturrahman.pdf', 'Profil_TPQ.pdf', 'Surat_Kesanggupan.pdf'],
+                status: 'Menunggu Verifikasi'
+            },
+            {
+                id: 'UGT-2026-843',
+                tanggal: '10 Desember 2026',
+                namaLembaga: 'Pondok Pesantren Darul Ulum As-Salafiyah',
+                statusLembaga: 'Pondok Pesantren / Yayasan Islam',
+                telpLembaga: '082231004588',
+                infoSantri: 'Berdiri 2002 • 230 Santri',
+                alamat: 'Dusun Krajan, Desa Sumberwringin, Kec. Sukowono, Kab. Jember, Jawa Timur',
+                namaPimpinan: 'K. Ahmad Muzakki',
+                jabatanPimpinan: 'Ketua Yayasan',
+                hpPimpinan: '082231004588',
+                namaPJ: 'Ust. Fathur Rahman',
+                hpPJ: '082231004599',
+                emailPimpinan: 'darululum.jbr@gmail.com',
+                jumlahGT: 2,
+                jenisKelaminGT: 'Putra (Laki-laki)',
+                lamaTugas: 'Perpanjangan Masa Tugas (Tahun ke-2)',
+                bidangTugas: ['Mengajar Madrasah Diniyah', 'Administrasi & Tata Usaha Pesantren/Madrasah'],
+                jenjangSantri: ['MTs / SMP / Wustho', 'MA / SMA / Ulya'],
+                tempatTinggal: 'Tersedia (Kamar Khusus / Asrama Layak)',
+                konsumsi: 'Ditanggung Penuh Lembaga (3x Sehari)',
+                bisyaroh: 'Rp 850.000 / bulan',
+                jaminanKesehatan: 'Dijamin Penuh oleh Pimpinan Lembaga (Termasuk Transportasi PP)',
+                catatanFasilitas: 'Perpanjangan atas permintaan pengurus yayasan karena kinerja tahun pertama sangat baik.',
+                berkas: ['Surat_Perpanjangan_GT.pdf', 'Evaluasi_Tahunan.pdf', 'Surat_Pernyataan.pdf'],
+                status: 'Menunggu Verifikasi'
+            }
+        ];
+
+        // ==============================================================
+        // FUNGSI CMS & PENGATURAN TAMPILAN ADMIN
+        // ==============================================================
+        function getCMSConfig() {
+            const stored = localStorage.getItem(CMS_STORAGE_KEY);
+            if (!stored) {
+                localStorage.setItem(CMS_STORAGE_KEY, JSON.stringify(DEFAULT_CMS));
+                return { ...DEFAULT_CMS };
+            }
+            return { ...DEFAULT_CMS, ...JSON.parse(stored) };
+        }
+
+        function saveCMSConfig(config) {
+            localStorage.setItem(CMS_STORAGE_KEY, JSON.stringify(config));
+            applyCMSConfig(config);
+        }
+
+        function getDefaultLogoSVG(isPrint = false) {
+            const colorClass = isPrint ? 'text-slate-900' : 'text-gold-400';
+            const labelClass = isPrint ? 'text-slate-800' : 'text-gold-400';
+            return `
+                <div class="flex flex-col items-center justify-center w-full h-full">
+                    <svg viewBox="0 0 64 64" class="${isPrint ? 'w-10 h-10' : 'w-14 h-14'} ${colorClass}" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M32 6L34 11L39 11L35 14L36.5 19L32 16L27.5 19L29 14L25 11L30 11Z" fill="currentColor" stroke="none"/>
+                        <path d="M14 42C14 28 22 22 32 18C42 22 50 28 50 42H14Z" stroke-width="2.5"/>
+                        <path d="M12 46C18 44 26 45 32 49C38 45 46 44 52 46V56C46 54 38 55 32 59C26 55 18 54 12 56V46Z" fill="currentColor" fill-opacity="0.2" stroke-width="2.5"/>
+                        <line x1="32" y1="49" x2="32" y2="59" stroke-width="2"/>
+                    </svg>
+                    <span class="text-[9px] font-bold tracking-widest ${labelClass} uppercase mt-0.5">PP. MT</span>
+                </div>
+            `;
+        }
+
+        function applyCMSConfig(config) {
+            // Terapkan CSS Variables (Warna & Radius)
+            const theme = THEME_PRESETS[config.theme] || THEME_PRESETS.emerald;
+            const root = document.documentElement;
+            root.style.setProperty('--theme-primary', theme.primary);
+            root.style.setProperty('--theme-primary-dark', theme.primaryDark);
+            root.style.setProperty('--theme-primary-deep', theme.primaryDeep);
+            root.style.setProperty('--theme-accent', theme.accent);
+            root.style.setProperty('--theme-accent-light', theme.accentLight);
+            root.style.setProperty('--theme-accent-dark', theme.accentDark);
+            root.style.setProperty('--card-radius', config.radius || '1rem');
+
+            // Terapkan Teks UI
+            document.getElementById('ui-kalimat-pembuka').textContent = config.kalimatPembuka;
+            document.getElementById('ui-sub-lembaga').textContent = config.subLembaga;
+            document.getElementById('ui-nama-pesantren').textContent = config.namaPesantren;
+            document.getElementById('ui-nama-unit').textContent = config.namaUnit;
+            document.getElementById('ui-alamat-pesantren').textContent = config.alamatPesantren;
+            document.getElementById('ui-periode').textContent = config.periode;
+            document.getElementById('ui-kontak').textContent = config.kontak;
+            document.getElementById('ui-banner-judul').textContent = config.bannerJudul;
+            document.getElementById('ui-banner-deskripsi').textContent = config.bannerDeskripsi;
+            document.getElementById('ui-teks-akad').textContent = config.teksAkad;
+            document.getElementById('ui-footer-judul').textContent = config.footerJudul;
+            document.getElementById('ui-footer-sub').textContent = config.footerSub;
+            document.title = `Pengajuan Guru Tugas - ${config.namaPesantren}`;
+
+            document.querySelectorAll('.ui-nama-pesantren-inline').forEach(el => {
+                el.textContent = config.namaPesantren;
+            });
+
+            // Terapkan Logo
+            const logoContainer = document.getElementById('ui-logo-container');
+            if (config.logoData) {
+                logoContainer.innerHTML = `<img src="${config.logoData}" alt="Logo Pesantren" class="w-full h-full object-contain rounded-lg">`;
+            } else {
+                logoContainer.innerHTML = getDefaultLogoSVG(false);
+            }
+        }
+
+        function populateCMSForm() {
+            const config = getCMSConfig();
+            document.getElementById('cms-kalimat-pembuka').value = config.kalimatPembuka;
+            document.getElementById('cms-sub-lembaga').value = config.subLembaga;
+            document.getElementById('cms-nama-pesantren').value = config.namaPesantren;
+            document.getElementById('cms-nama-unit').value = config.namaUnit;
+            document.getElementById('cms-alamat-pesantren').value = config.alamatPesantren;
+            document.getElementById('cms-periode').value = config.periode;
+            document.getElementById('cms-kontak').value = config.kontak;
+            document.getElementById('cms-banner-judul').value = config.bannerJudul;
+            document.getElementById('cms-banner-deskripsi').value = config.bannerDeskripsi;
+            document.getElementById('cms-teks-akad').value = config.teksAkad;
+            document.getElementById('cms-footer-teks').value = config.footerJudul;
+            document.getElementById('cms-radius').value = config.radius || '1rem';
+            document.getElementById('cms-admin-pin').value = config.adminPin || 'admin123';
+
+            tempLogoData = config.logoData;
+            selectedThemeKey = config.theme || 'emerald';
+            updateCMSLogoPreview();
+            highlightThemeButton(selectedThemeKey);
+        }
+
+        function updateCMSLogoPreview() {
+            const previewEl = document.getElementById('cms-logo-preview');
+            if (tempLogoData) {
+                previewEl.innerHTML = `<img src="${tempLogoData}" alt="Preview Logo" class="w-full h-full object-contain rounded-lg">`;
+            } else {
+                previewEl.innerHTML = getDefaultLogoSVG(false);
+            }
+        }
+
+        function handleAdminLogoUpload(input) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                if (file.size > 1024 * 1024) {
+                    showToast('Ukuran gambar maksimal 1 MB agar penyimpanan browser tetap ringan.', 'warning');
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    tempLogoData = e.target.result;
+                    document.getElementById('cms-logo-url').value = '';
+                    updateCMSLogoPreview();
+                    showToast('Logo berhasil dimuat. Klik "Simpan Semua Perubahan" untuk menerapkan.', 'success');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function handleAdminLogoUrl(url) {
+            if (url.trim()) {
+                tempLogoData = url.trim();
+                updateCMSLogoPreview();
+            }
+        }
+
+        function clearCustomLogo() {
+            tempLogoData = null;
+            document.getElementById('cms-logo-file').value = '';
+            document.getElementById('cms-logo-url').value = '';
+            updateCMSLogoPreview();
+            showToast('Logo dikembalikan ke logo bawaan.', 'success');
+        }
+
+        function selectThemePreset(themeKey) {
+            selectedThemeKey = themeKey;
+            highlightThemeButton(themeKey);
+            const theme = THEME_PRESETS[themeKey];
+            if (theme) {
+                const root = document.documentElement;
+                root.style.setProperty('--theme-primary', theme.primary);
+                root.style.setProperty('--theme-primary-dark', theme.primaryDark);
+                root.style.setProperty('--theme-primary-deep', theme.primaryDeep);
+                root.style.setProperty('--theme-accent', theme.accent);
+                root.style.setProperty('--theme-accent-light', theme.accentLight);
+                root.style.setProperty('--theme-accent-dark', theme.accentDark);
+            }
+        }
+
+        function highlightThemeButton(themeKey) {
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                if (btn.dataset.theme === themeKey) {
+                    btn.className = 'theme-btn flex items-center gap-2 p-2.5 rounded-xl border-2 border-emerald-700 bg-emerald-50/70 text-left';
+                } else {
+                    btn.className = 'theme-btn flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-left';
+                }
+            });
+        }
+
+        function previewRadius(val) {
+            document.documentElement.style.setProperty('--card-radius', val);
+        }
+
+        function saveCMSForm() {
+            const newPin = document.getElementById('cms-admin-pin').value.trim();
+            if (newPin.length < 4) {
+                showToast('PIN Admin minimal harus terdiri dari 4 karakter.', 'warning');
+                return;
+            }
+
+            const updatedConfig = {
+                ...getCMSConfig(),
+                kalimatPembuka: document.getElementById('cms-kalimat-pembuka').value.trim(),
+                subLembaga: document.getElementById('cms-sub-lembaga').value.trim(),
+                namaPesantren: document.getElementById('cms-nama-pesantren').value.trim(),
+                namaUnit: document.getElementById('cms-nama-unit').value.trim(),
+                alamatPesantren: document.getElementById('cms-alamat-pesantren').value.trim(),
+                periode: document.getElementById('cms-periode').value.trim(),
+                kontak: document.getElementById('cms-kontak').value.trim(),
+                bannerJudul: document.getElementById('cms-banner-judul').value.trim(),
+                bannerDeskripsi: document.getElementById('cms-banner-deskripsi').value.trim(),
+                teksAkad: document.getElementById('cms-teks-akad').value.trim(),
+                footerJudul: document.getElementById('cms-footer-teks').value.trim(),
+                logoData: tempLogoData,
+                theme: selectedThemeKey,
+                radius: document.getElementById('cms-radius').value,
+                adminPin: newPin
+            };
+
+            saveCMSConfig(updatedConfig);
+            showToast('Alhamdulillah, seluruh pengaturan tampilan & konten berhasil disimpan!', 'success');
+        }
+
+        function resetCMSDefaults() {
+            saveCMSConfig({ ...DEFAULT_CMS });
+            populateCMSForm();
+            showToast('Tampilan & konten dikembalikan ke pengaturan awal.', 'success');
+        }
+
+        // ==============================================================
+        // AUTENTIKASI ADMIN (LOGIN / LOGOUT)
+        // ==============================================================
+        function handleAdminAuthButton() {
+            if (isAdminLoggedIn) {
+                logoutAdmin();
+            } else {
+                openLoginModal();
+            }
+        }
+
+        function openLoginModal() {
+            document.getElementById('admin-pin-input').value = '';
+            const modal = document.getElementById('login-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => document.getElementById('admin-pin-input').focus(), 100);
+        }
+
+        function closeLoginModal() {
+            const modal = document.getElementById('login-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function processAdminLogin(e) {
+            e.preventDefault();
+            const inputPin = document.getElementById('admin-pin-input').value.trim();
+            const config = getCMSConfig();
+
+            if (inputPin === config.adminPin) {
+                isAdminLoggedIn = true;
+                closeLoginModal();
+                updateAdminUIState();
+                populateCMSForm();
+                switchTab('cms');
+                showToast('Selamat datang, Administrator UGT!', 'success');
+            } else {
+                showToast('PIN Admin salah. Silakan coba lagi.', 'warning');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            updateAdminUIState();
+            switchTab('form');
+            showToast('Anda telah keluar dari Mode Admin.', 'success');
+        }
+
+        function updateAdminUIState() {
+            const badge = document.getElementById('admin-badge');
+            const authBtnText = document.getElementById('btn-admin-auth-text');
+            const tabCmsBtn = document.getElementById('tab-cms-btn');
+            const statusNotice = document.getElementById('status-mode-notice');
+
+            if (isAdminLoggedIn) {
+                badge.classList.remove('hidden');
+                badge.classList.add('inline-flex');
+                authBtnText.textContent = 'Logout Admin';
+                tabCmsBtn.classList.remove('hidden');
+                tabCmsBtn.classList.add('flex');
+                statusNotice.innerHTML = `
+                    <div class="flex items-center gap-2.5 text-xs sm:text-sm text-emerald-900">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-emerald-700 shrink-0"></i>
+                        <span><strong>Mode Administrator Aktif:</strong> Anda dapat mengubah status verifikasi pengajuan maupun menghapus data yang tidak valid.</span>
+                    </div>
+                `;
+            } else {
+                badge.classList.add('hidden');
+                badge.classList.remove('inline-flex');
+                authBtnText.textContent = 'Login Admin';
+                tabCmsBtn.classList.add('hidden');
+                tabCmsBtn.classList.remove('flex');
+                statusNotice.innerHTML = `
+                    <div class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-600">
+                        <i data-lucide="eye" class="w-4 h-4 text-emerald-700 shrink-0"></i>
+                        <span>Anda berada dalam <strong>Mode Pengunjung</strong> (dapat mencari status & mencetak bukti pendaftaran). Login Admin untuk memverifikasi atau menghapus data.</span>
+                    </div>
+                    <button onclick="openLoginModal()" class="text-xs font-bold text-emerald-800 hover:underline shrink-0">Login Admin &rarr;</button>
+                `;
+            }
+            lucide.createIcons();
+            renderSubmissions();
+        }
+
+        // ==============================================================
+        // BACKUP & RESTORE DATA (EXPORT / IMPORT JSON)
+        // ==============================================================
+        function exportBackupJSON() {
+            const backupPayload = {
+                app: 'Sistem Pengajuan Guru Tugas PP. Miftahut Tholibin',
+                exportedAt: new Date().toISOString(),
+                cmsConfig: getCMSConfig(),
+                submissions: getSubmissions()
+            };
+
+            const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(backupPayload, null, 2));
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute('href', dataStr);
+            downloadAnchor.setAttribute('download', `Backup_UGT_MiftahutTholibin_${new Date().toISOString().slice(0,10)}.json`);
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+
+            showToast('File backup database (.JSON) berhasil diunduh.', 'success');
+        }
+
+        function importBackupJSON(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    try {
+                        const parsed = JSON.parse(e.target.result);
+                        if (parsed.submissions && Array.isArray(parsed.submissions)) {
+                            saveSubmissions(parsed.submissions);
+                        }
+                        if (parsed.cmsConfig) {
+                            saveCMSConfig({ ...DEFAULT_CMS, ...parsed.cmsConfig });
+                            populateCMSForm();
+                        }
+                        renderSubmissions();
+                        showToast('Data & pengaturan berhasil dipulihkan dari file backup!', 'success');
+                    } catch (err) {
+                        showToast('Format file JSON tidak valid.', 'warning');
+                    }
+                };
+                reader.readAsText(input.files[0]);
+            }
+        }
+
+        // ==============================================================
+        // DATA PENGAJUAN (CRUD LOCALSTORAGE)
+        // ==============================================================
+        function getSubmissions() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            if (!stored) {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(initialDummyData));
+                return initialDummyData;
+            }
+            return JSON.parse(stored);
+        }
+
+        function saveSubmissions(data) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            updateDashboardStats();
+        }
+
+        function deleteSubmission(id) {
+            if (!isAdminLoggedIn) return;
+            const submissions = getSubmissions().filter(item => item.id !== id);
+            saveSubmissions(submissions);
+            renderSubmissions();
+            showToast(`Data pengajuan ${id} berhasil dihapus.`, 'success');
+        }
+
+        // ==============================================================
+        // NAVIGASI TAB & MULTI-STEP FORM
+        // ==============================================================
+        function switchTab(tabName) {
+            const views = ['form', 'status', 'cms'];
+            const activeClass = 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all bg-gold-500 text-emerald-950 shadow-md';
+            const inactiveClass = 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all text-emerald-100 hover:text-white';
+
+            views.forEach(v => {
+                const viewEl = document.getElementById(`view-${v}`);
+                const btnEl = document.getElementById(`tab-${v}-btn`);
+                if (v === tabName) {
+                    viewEl.classList.remove('hidden');
+                    if (btnEl) {
+                        btnEl.className = activeClass;
+                    }
+                } else {
+                    viewEl.classList.add('hidden');
+                    if (btnEl && !(v === 'cms' && !isAdminLoggedIn)) {
+                        btnEl.className = inactiveClass;
+                    }
+                }
+            });
+
+            if (tabName === 'status') renderSubmissions();
+            if (tabName === 'cms') populateCMSForm();
+        }
+
+        function updateStepUI() {
+            for (let i = 1; i <= totalSteps; i++) {
+                const el = document.getElementById(`step-${i}`);
+                if (i === currentStep) {
+                    el.classList.remove('hidden');
+                } else {
+                    el.classList.add('hidden');
+                }
+            }
+
+            document.querySelectorAll('.step-indicator').forEach(btn => {
+                const stepNum = parseInt(btn.dataset.step);
+                const circle = btn.querySelector('.step-circle');
+                const label = btn.querySelector('span');
+
+                if (stepNum < currentStep) {
+                    circle.className = 'step-circle w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center font-bold text-sm bg-emerald-600 text-white transition-all';
+                    circle.innerHTML = '✓';
+                    label.className = 'text-[11px] sm:text-xs font-semibold mt-2 text-emerald-800';
+                } else if (stepNum === currentStep) {
+                    circle.className = 'step-circle w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center font-bold text-sm bg-emerald-800 text-white ring-4 ring-emerald-100 transition-all';
+                    circle.innerHTML = stepNum;
+                    label.className = 'text-[11px] sm:text-xs font-bold mt-2 text-emerald-950';
+                } else {
+                    circle.className = 'step-circle w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center font-bold text-sm bg-slate-100 text-slate-500 transition-all';
+                    circle.innerHTML = stepNum;
+                    label.className = 'text-[11px] sm:text-xs font-medium mt-2 text-slate-500';
+                }
+            });
+
+            const btnPrev = document.getElementById('btn-prev');
+            const btnNext = document.getElementById('btn-next');
+            const btnSubmit = document.getElementById('btn-submit');
+
+            if (currentStep === 1) {
+                btnPrev.classList.add('hidden');
+                btnPrev.classList.remove('flex');
+            } else {
+                btnPrev.classList.remove('hidden');
+                btnPrev.classList.add('flex');
+            }
+
+            if (currentStep === totalSteps) {
+                btnNext.classList.add('hidden');
+                btnSubmit.classList.remove('hidden');
+                btnSubmit.classList.add('flex');
+            } else {
+                btnNext.classList.remove('hidden');
+                btnSubmit.classList.add('hidden');
+                btnSubmit.classList.remove('flex');
+            }
+        }
+
+        function validateStep(step) {
+            const stepEl = document.getElementById(`step-${step}`);
+            const requiredInputs = stepEl.querySelectorAll('input[required]:not([type="checkbox"]), select[required]');
+            
+            for (let input of requiredInputs) {
+                if (!input.value.trim()) {
+                    input.focus();
+                    input.classList.add('border-red-500', 'ring-2', 'ring-red-200');
+                    setTimeout(() => input.classList.remove('border-red-500', 'ring-2', 'ring-red-200'), 2500);
+                    showToast('Mohon lengkapi semua kolom yang bertanda bintang (*).', 'warning');
+                    return false;
+                }
+            }
+
+            if (step === 3) {
+                const bidangChecked = document.querySelectorAll('input[name="bidangTugas"]:checked').length;
+                const jenjangChecked = document.querySelectorAll('input[name="jenjangSantri"]:checked').length;
+                if (bidangChecked === 0) {
+                    showToast('Pilih minimal satu Bidang Tugas Utama yang dibutuhkan.', 'warning');
+                    return false;
+                }
+                if (jenjangChecked === 0) {
+                    showToast('Pilih minimal satu Tingkat Pendidikan Santri/Siswa.', 'warning');
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        function nextStep() {
+            if (validateStep(currentStep)) {
+                if (currentStep < totalSteps) {
+                    currentStep++;
+                    updateStepUI();
+                    window.scrollTo({ top: 220, behavior: 'smooth' });
+                }
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateStepUI();
+            }
+        }
+
+        function goToStep(targetStep) {
+            if (targetStep < currentStep) {
+                currentStep = targetStep;
+                updateStepUI();
+            } else if (targetStep > currentStep) {
+                if (validateStep(currentStep)) {
+                    currentStep = targetStep;
+                    updateStepUI();
+                }
+            }
+        }
+
+        function handleFilePreview(input, previewId, labelId) {
+            const previewEl = document.getElementById(previewId);
+            const labelEl = document.getElementById(labelId);
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                const sizeKB = Math.round(file.size / 1024);
+                labelEl.textContent = 'Ganti Berkas';
+                previewEl.textContent = `✓ ${file.name} (${sizeKB} KB)`;
+                previewEl.classList.remove('hidden');
+            }
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            if (!validateStep(5)) return;
+
+            const akadCheckbox = document.getElementById('persetujuanAkad');
+            if (!akadCheckbox.checked) {
+                showToast('Silakan centang pernyataan persetujuan tata tertib terlebih dahulu.', 'warning');
+                return;
+            }
+
+            const bidangTugas = Array.from(document.querySelectorAll('input[name="bidangTugas"]:checked')).map(cb => cb.value);
+            const jenjangSantri = Array.from(document.querySelectorAll('input[name="jenjangSantri"]:checked')).map(cb => cb.value);
+
+            const f1 = document.getElementById('fileSurat').files[0]?.name || 'Surat_Permohonan_Resmi.pdf';
+            const f2 = document.getElementById('fileProfil').files[0]?.name || 'Profil_Lembaga.pdf';
+            const f3 = document.getElementById('filePernyataan').files[0]?.name || 'Foto_Asrama_Pernyataan.pdf';
+
+            const randomNum = Math.floor(100 + Math.random() * 900);
+            const now = new Date();
+            const optionsDate = { day: '2-digit', month: 'long', year: 'numeric' };
+
+            const newSubmission = {
+                id: `UGT-2026-${randomNum}`,
+                tanggal: now.toLocaleDateString('id-ID', optionsDate),
+                namaLembaga: document.getElementById('namaLembaga').value.trim(),
+                statusLembaga: document.getElementById('statusLembaga').value,
+                telpLembaga: document.getElementById('telpLembaga').value.trim(),
+                infoSantri: document.getElementById('infoSantri').value.trim() || '-',
+                alamat: `${document.getElementById('dusun').value.trim()}, Desa ${document.getElementById('desa').value.trim()}, Kec. ${document.getElementById('kecamatan').value.trim()}, ${document.getElementById('kabupaten').value.trim()}, ${document.getElementById('provinsi').value.trim()}`,
+                namaPimpinan: document.getElementById('namaPimpinan').value.trim(),
+                jabatanPimpinan: document.getElementById('jabatanPimpinan').value,
+                hpPimpinan: document.getElementById('hpPimpinan').value.trim(),
+                namaPJ: document.getElementById('namaPJ').value.trim() || '-',
+                hpPJ: document.getElementById('hpPJ').value.trim() || '-',
+                emailPimpinan: document.getElementById('emailPimpinan').value.trim() || '-',
+                jumlahGT: parseInt(document.getElementById('jumlahGT').value),
+                jenisKelaminGT: document.getElementById('jenisKelaminGT').value,
+                lamaTugas: document.getElementById('lamaTugas').value,
+                bidangTugas: bidangTugas,
+                jenjangSantri: jenjangSantri,
+                tempatTinggal: document.getElementById('tempatTinggal').value,
+                konsumsi: document.getElementById('konsumsi').value,
+                bisyaroh: document.getElementById('bisyaroh').value.trim(),
+                jaminanKesehatan: document.getElementById('jaminanKesehatan').value,
+                catatanFasilitas: document.getElementById('catatanFasilitas').value.trim() || '-',
+                berkas: [f1, f2, f3],
+                status: 'Menunggu Verifikasi'
+            };
+
+            const submissions = getSubmissions();
+            submissions.unshift(newSubmission);
+            saveSubmissions(submissions);
+
+            document.getElementById('gt-form').reset();
+            ['preview-1', 'preview-2', 'preview-3'].forEach(id => document.getElementById(id).classList.add('hidden'));
+            ['label-file-1', 'label-file-2', 'label-file-3'].forEach(id => document.getElementById(id).textContent = 'Pilih File Berkas');
+            currentStep = 1;
+            updateStepUI();
+
+            showToast('Alhamdulillah, pengajuan Guru Tugas berhasil dikirim!', 'success');
+            openReceiptModal(newSubmission);
+        }
+
+        // Render Daftar Pengajuan di Tab Status
+        function renderSubmissions() {
+            const listContainer = document.getElementById('submissions-list');
+            const searchQuery = document.getElementById('searchInput').value.toLowerCase();
+            const statusFilter = document.getElementById('filterStatus').value;
+            const submissions = getSubmissions();
+
+            updateDashboardStats();
+
+            const filtered = submissions.filter(item => {
+                const matchSearch = item.id.toLowerCase().includes(searchQuery) ||
+                                    item.namaLembaga.toLowerCase().includes(searchQuery) ||
+                                    item.namaPimpinan.toLowerCase().includes(searchQuery) ||
+                                    item.alamat.toLowerCase().includes(searchQuery);
+                const matchStatus = statusFilter === 'ALL' || item.status === statusFilter;
+                return matchSearch && matchStatus;
+            });
+
+            if (filtered.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="bg-white dynamic-card p-10 text-center border border-cream-200">
+                        <i data-lucide="folder-search" class="w-12 h-12 text-slate-300 mx-auto mb-3"></i>
+                        <h4 class="font-bold text-slate-700">Data pengajuan tidak ditemukan</h4>
+                        <p class="text-sm text-slate-500 mt-1">Coba ubah kata kunci pencarian atau filter status.</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            listContainer.innerHTML = filtered.map(item => {
+                let badgeClass = 'bg-amber-100 text-amber-800 border-amber-200';
+                if (item.status === 'Disetujui') badgeClass = 'bg-emerald-100 text-emerald-800 border-emerald-200';
+                if (item.status === 'Ditolak') badgeClass = 'bg-rose-100 text-rose-800 border-rose-200';
+
+                // Kontrol khusus Admin (Verifikasi & Hapus)
+                const adminControls = isAdminLoggedIn ? `
+                    <div class="flex items-center gap-1.5 bg-slate-50 p-1.5 rounded-xl border border-slate-200">
+                        <span class="text-[11px] font-semibold text-slate-500 pl-2">Verifikasi:</span>
+                        <select onchange="changeSubmissionStatus('${item.id}', this.value)" class="text-xs font-bold bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-700 outline-none focus:border-emerald-700">
+                            <option value="Menunggu Verifikasi" ${item.status === 'Menunggu Verifikasi' ? 'selected' : ''}>Menunggu Verifikasi</option>
+                            <option value="Disetujui" ${item.status === 'Disetujui' ? 'selected' : ''}>Setujui Pengajuan</option>
+                            <option value="Ditolak" ${item.status === 'Ditolak' ? 'selected' : ''}>Tolak / Revisi</option>
+                        </select>
+                    </div>
+                    <button onclick="deleteSubmission('${item.id}')" title="Hapus Data Pengajuan" class="p-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                ` : '';
+
+                return `
+                    <div class="bg-white dynamic-card p-5 sm:p-6 border border-cream-200 shadow-sm hover:shadow-md transition">
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                                    <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-950 text-gold-400">${item.id}</span>
+                                    <span class="text-xs text-slate-500 flex items-center gap-1">
+                                        <i data-lucide="calendar" class="w-3.5 h-3.5"></i> ${item.tanggal}
+                                    </span>
+                                    <span class="text-xs font-bold px-3 py-1 rounded-full border ${badgeClass}">${item.status}</span>
+                                </div>
+                                <h3 class="text-lg font-extrabold text-emerald-950">${item.namaLembaga}</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-0.5 flex items-start gap-1.5">
+                                    <i data-lucide="map-pin" class="w-4 h-4 text-emerald-700 shrink-0 mt-0.5"></i>
+                                    <span>${item.alamat}</span>
+                                </p>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                ${adminControls}
+                                <button onclick='openReceiptById("${item.id}")' class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-semibold transition shadow-sm">
+                                    <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                                    <span>Cetak Bukti</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4 text-xs sm:text-sm">
+                            <div>
+                                <p class="text-xs text-slate-400 font-medium">Pimpinan / Penanggung Jawab</p>
+                                <p class="font-bold text-slate-800 mt-0.5">${item.namaPimpinan}</p>
+                                <p class="text-xs text-slate-500">${item.jabatanPimpinan} • ${item.hpPimpinan}</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 font-medium">Kebutuhan & Masa Tugas</p>
+                                <p class="font-bold text-emerald-800 mt-0.5">${item.jumlahGT} Orang (${item.jenisKelaminGT || 'Putra'})</p>
+                                <p class="text-xs text-slate-500">${item.lamaTugas}</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 font-medium">Bidang Tugas Utama</p>
+                                <p class="font-medium text-slate-700 mt-0.5">${item.bidangTugas.join(', ')}</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 font-medium">Fasilitas & Bisyaroh</p>
+                                <p class="font-medium text-slate-700 mt-0.5">${item.bisyaroh}</p>
+                                <p class="text-xs text-slate-500">${item.konsumsi}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function changeSubmissionStatus(id, newStatus) {
+            const submissions = getSubmissions();
+            const index = submissions.findIndex(item => item.id === id);
+            if (index !== -1) {
+                submissions[index].status = newStatus;
+                saveSubmissions(submissions);
+                renderSubmissions();
+                showToast(`Status pengajuan ${id} diperbarui menjadi "${newStatus}".`, 'success');
+            }
+        }
+
+        function updateDashboardStats() {
+            const submissions = getSubmissions();
+            const total = submissions.length;
+            const pending = submissions.filter(i => i.status === 'Menunggu Verifikasi').length;
+            const approved = submissions.filter(i => i.status === 'Disetujui').length;
+            const rejected = submissions.filter(i => i.status === 'Ditolak').length;
+
+            document.getElementById('badge-count').textContent = total;
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-pending').textContent = pending;
+            document.getElementById('stat-approved').textContent = approved;
+            document.getElementById('stat-rejected').textContent = rejected;
+        }
+
+        // Modal Panduan & Modal Instalasi
+        function toggleGuideModal(show) {
+            const modal = document.getElementById('guide-modal');
+            modal.classList.toggle('hidden', !show);
+            modal.classList.toggle('flex', show);
+        }
+
+        function toggleInstallModal(show) {
+            const modal = document.getElementById('install-modal');
+            modal.classList.toggle('hidden', !show);
+            modal.classList.toggle('flex', show);
+        }
+
+        // Modal Bukti Pendaftaran (Cetak)
+        function openReceiptById(id) {
+            const submissions = getSubmissions();
+            const item = submissions.find(s => s.id === id);
+            if (item) openReceiptModal(item);
+        }
+
+        function openReceiptModal(data) {
+            const config = getCMSConfig();
+
+            // Sinkronkan Kop Surat Cetak dengan Logo & Identitas CMS terbaru
+            const recLogoBox = document.getElementById('rec-logo-box');
+            if (config.logoData) {
+                recLogoBox.innerHTML = `<img src="${config.logoData}" alt="Logo" class="w-full h-full object-contain">`;
+            } else {
+                recLogoBox.innerHTML = getDefaultLogoSVG(true);
+            }
+            document.getElementById('rec-kop-unit').textContent = config.namaUnit;
+            document.getElementById('rec-kop-pesantren').textContent = config.namaPesantren;
+            document.getElementById('rec-kop-alamat').textContent = config.alamatPesantren;
+
+            // Isi data pengajuan
+            document.getElementById('rec-id').textContent = data.id;
+            document.getElementById('rec-date').textContent = data.tanggal;
+            document.getElementById('rec-lembaga').textContent = `${data.namaLembaga} (${data.statusLembaga})`;
+            document.getElementById('rec-alamat').textContent = data.alamat;
+            document.getElementById('rec-pimpinan').textContent = `${data.namaPimpinan} (${data.jabatanPimpinan}) - WA: ${data.hpPimpinan}`;
+            document.getElementById('rec-kebutuhan').textContent = `${data.jumlahGT} Orang ${data.jenisKelaminGT || ''} (${data.lamaTugas})`;
+            document.getElementById('rec-bidang').textContent = `${data.bidangTugas.join(', ')} [Jenjang: ${data.jenjangSantri.join(', ')}]`;
+            document.getElementById('rec-fasilitas').textContent = `Asrama: ${data.tempatTinggal} | Makan: ${data.konsumsi} | Bisyaroh: ${data.bisyaroh}`;
+            document.getElementById('rec-status').textContent = data.status;
+            document.getElementById('rec-ttd-pimpinan').textContent = `( ${data.namaPimpinan} )`;
+
+            const modal = document.getElementById('receipt-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeReceiptModal() {
+            const modal = document.getElementById('receipt-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Toast Notification
+        let toastTimeout;
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            const iconEl = document.getElementById('toast-icon');
+
+            msgEl.textContent = message;
+            iconEl.setAttribute('data-lucide', type === 'warning' ? 'alert-circle' : 'check-circle');
+            lucide.createIcons();
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+
+        // Inisialisasi awal saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            applyCMSConfig(getCMSConfig());
+            updateStepUI();
+            updateDashboardStats();
+        });
+    </script>
+</body>
+</html>
